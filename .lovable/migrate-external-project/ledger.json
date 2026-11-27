@@ -1,0 +1,11 @@
+[
+ {"capability":"code (screens, components, mock data)","source":"Vite + react-router SPA","outcome":"port to TanStack Start","status":"migrated","next_action":"verify in preview"},
+ {"capability":"routes / , /terms, /privacy","source":"react-router","outcome":"TanStack file routes","status":"migrated","next_action":"none"},
+ {"capability":"theme tokens, fonts, utilities","source":"index.css + tailwind.config.ts","outcome":"src/styles.css (Tailwind v4)","status":"migrated","next_action":"none"},
+ {"capability":"assets & favicon","source":"src/assets, public/favicon.png","outcome":"copied","status":"migrated","next_action":"none"},
+ {"capability":"database / records","source":"none (static mock data in src/data)","outcome":"none needed","status":"accepted","next_action":"none"},
+ {"capability":"auth (phone OTP)","source":"UI-only mock, no backend","outcome":"kept as mock UI","status":"accepted","next_action":"build real sign-in when requested"},
+ {"capability":"payments (Stripe TODO)","source":"UI-only mock","outcome":"kept as mock UI","status":"accepted","next_action":"connect payments when requested"},
+ {"capability":"secrets / env vars","source":"none","outcome":"none","status":"accepted","next_action":"none"},
+ {"capability":"vercel.json / _redirects","source":"SPA rewrites","outcome":"obsolete with SSR routing","status":"accepted","next_action":"none"}
+]

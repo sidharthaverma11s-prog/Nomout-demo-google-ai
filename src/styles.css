@@ -1,0 +1,203 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * Colors are ported from the original NomOut HSL palette.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-gold-glow: var(--gold-glow);
+  --color-primary-glow: var(--primary-glow);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --font-display: "Lato", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+  --background: hsl(240 38% 14%);
+  --foreground: hsl(240 20% 96%);
+  --surface: hsl(240 30% 20%);
+  --surface-elevated: hsl(240 28% 24%);
+  --card: hsl(240 30% 20%);
+  --card-foreground: hsl(240 20% 96%);
+  --popover: hsl(240 32% 17%);
+  --popover-foreground: hsl(240 20% 96%);
+  --primary: hsl(6 100% 69%);
+  --primary-foreground: hsl(240 38% 14%);
+  --primary-glow: hsl(6 100% 76%);
+  --gold: hsl(46 65% 52%);
+  --gold-foreground: hsl(240 38% 14%);
+  --gold-glow: hsl(46 80% 68%);
+  --secondary: hsl(240 25% 26%);
+  --secondary-foreground: hsl(240 20% 96%);
+  --muted: hsl(240 22% 22%);
+  --muted-foreground: hsl(240 14% 72%);
+  --accent: hsl(6 100% 69%);
+  --accent-foreground: hsl(240 38% 14%);
+  --success: hsl(145 63% 49%);
+  --success-foreground: hsl(240 38% 14%);
+  --destructive: hsl(6 78% 57%);
+  --destructive-foreground: hsl(240 20% 96%);
+  --border: hsl(240 22% 28%);
+  --input: hsl(240 22% 24%);
+  --ring: hsl(6 100% 69%);
+  --chart-1: hsl(6 100% 69%);
+  --chart-2: hsl(46 65% 52%);
+  --chart-3: hsl(145 63% 49%);
+  --chart-4: hsl(240 14% 72%);
+  --chart-5: hsl(14 100% 64%);
+  --gradient-hero: linear-gradient(135deg, hsl(240 38% 14%) 0%, hsl(240 30% 20%) 60%, hsl(6 60% 30%) 100%);
+  --gradient-coral: linear-gradient(135deg, hsl(6 100% 69%) 0%, hsl(14 100% 64%) 100%);
+  --gradient-gold: linear-gradient(135deg, hsl(46 65% 52%) 0%, hsl(38 80% 60%) 100%);
+  --gradient-surface: linear-gradient(180deg, hsl(240 30% 20%) 0%, hsl(240 32% 17%) 100%);
+  --gradient-overlay: linear-gradient(180deg, hsl(240 38% 14% / 0) 0%, hsl(240 38% 14% / 0.85) 70%, hsl(240 38% 14%) 100%);
+  --shadow-elegant-v: 0 20px 60px -20px hsl(240 50% 4% / 0.6);
+  --shadow-coral-v: 0 12px 40px -12px hsl(6 100% 60% / 0.55);
+  --shadow-gold-v: 0 12px 40px -14px hsl(46 80% 50% / 0.5);
+  --shadow-card-v: 0 8px 24px -10px hsl(240 50% 4% / 0.5);
+  --sidebar: hsl(240 32% 17%);
+  --sidebar-foreground: hsl(240 20% 96%);
+  --sidebar-primary: hsl(6 100% 69%);
+  --sidebar-primary-foreground: hsl(240 38% 14%);
+  --sidebar-accent: hsl(240 25% 26%);
+  --sidebar-accent-foreground: hsl(240 20% 96%);
+  --sidebar-border: hsl(240 22% 28%);
+  --sidebar-ring: hsl(6 100% 69%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    min-height: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+  button:active, a[role="button"]:active, [role="button"]:active {
+    transform: scale(0.985);
+  }
+  button, a, h1, h2, h3, h4, label {
+    user-select: none;
+  }
+  input, textarea, select {
+    font-size: 16px;
+    user-select: text;
+  }
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility bg-gradient-hero { background-image: var(--gradient-hero); }
+@utility bg-gradient-coral { background-image: var(--gradient-coral); }
+@utility bg-gradient-gold { background-image: var(--gradient-gold); }
+@utility bg-gradient-surface { background-image: var(--gradient-surface); }
+@utility bg-gradient-overlay { background-image: var(--gradient-overlay); }
+@utility shadow-elegant { box-shadow: var(--shadow-elegant-v); }
+@utility shadow-coral { box-shadow: var(--shadow-coral-v); }
+@utility shadow-gold { box-shadow: var(--shadow-gold-v); }
+@utility shadow-card { box-shadow: var(--shadow-card-v); }
+@utility tracking-button { letter-spacing: 0.08em; }
+@utility glass {
+  background: hsl(240 30% 20% / 0.6);
+  backdrop-filter: blur(16px);
+}
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+@utility native-touch { -webkit-tap-highlight-color: transparent; }
+@utility animate-float-up { animation: float-up 0.6s cubic-bezier(0.4,0,0.2,1) both; }
+@utility animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(6 100% 69% / 0.4); }
+  50% { box-shadow: 0 0 0 12px hsl(6 100% 69% / 0); }
+}
